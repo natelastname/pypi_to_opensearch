@@ -13,7 +13,7 @@ authors = [
 
 [project.scripts]
 # Makes pypi_to_opensearch an executable on PATH
-pypi_to_opensearch = "pypi_to_opensearch.util:replace_me"
+pypi_to_opensearch = "pypi_to_opensearch.run:main"
 
 [tool.poetry]
 version = "2.1.1"
@@ -21,6 +21,13 @@ version = "2.1.1"
 [tool.poetry.dependencies]
 python = "^3.12"
 loguru = "^0.7.3"
+bandersnatch = "^6.8.0"
+dask = "^2025.11.0"
+tqdm = "^4.67.1"
+packaging = "^25.0"
+opensearch-py = "^3.0.0"
+modulegraph2 = "^2.2.1"
+python-magic = "^0.4.27"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8"
