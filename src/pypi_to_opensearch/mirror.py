@@ -73,9 +73,12 @@ class ProcessingMirror(BandersnatchMirror):
             except PackageNotFound:
                 continue
             except Exception as e:
-                self.on_error(e, package=package)
+                # This does system.exit()
+                #self.on_error(e, package=package)
                 logger.critical("Marking for resync...")
                 self.mark_package_for_resync(package)
+                # TODO: Exit if in debug mode?
+                continue
 
     async def process_package(self, package: Package) -> None:
         loop = asyncio.get_running_loop()
